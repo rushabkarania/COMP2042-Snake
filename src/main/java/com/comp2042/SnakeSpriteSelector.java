@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Determines body-sprite rotation from neighbouring snake positions.
+ * Prepares body positions for drawing. Legacy rotation helpers remain covered by historical
+ * regression tests; the active renderer uses continuous body geometry.
  */
 final class SnakeSpriteSelector {
 
-    private SnakeSpriteSelector() {
-    }
+    private SnakeSpriteSelector() {}
 
     /**
      * Selects a straight-body or corner rotation.
@@ -21,32 +21,28 @@ final class SnakeSpriteSelector {
      * @param width the board width in cells
      * @param height the board height in cells
      * @return the sprite shape and clockwise rotation in degrees
-     * @throws IllegalArgumentException if neighbours are not distinct,
-     *         orthogonally adjacent cells, including across a border
+     * @throws IllegalArgumentException if neighbours are not distinct, orthogonally adjacent cells,
+     *     including across a border
      */
-    static Sprite select(
-            Point previous, Point current, Point next,
-            int width, int height) {
+    static Sprite select(Point previous, Point current, Point next, int width, int height) {
 
         int first = direction(current, previous, width, height);
         int second = direction(current, next, width, height);
 
         if (first == second) {
-            throw new IllegalArgumentException(
-                    "Body neighbours must connect on different sides");
+            throw new IllegalArgumentException("Body neighbours must connect on different sides");
         }
 
         int connections = first | second;
 
         return switch (connections) {
-            case 5 -> new Sprite(false, 0);    // Up and down
-            case 10 -> new Sprite(false, 90);  // Left and right
-            case 12 -> new Sprite(true, 0);   // Left and down
-            case 9 -> new Sprite(true, 90);   // Left and up
-            case 3 -> new Sprite(true, 180);  // Right and up
-            case 6 -> new Sprite(true, 270);  // Right and down
-            default -> throw new IllegalArgumentException(
-                    "Invalid body connections");
+            case 5 -> new Sprite(false, 0); // Up and down
+            case 10 -> new Sprite(false, 90); // Left and right
+            case 12 -> new Sprite(true, 0); // Left and down
+            case 9 -> new Sprite(true, 90); // Left and up
+            case 3 -> new Sprite(true, 180); // Right and up
+            case 6 -> new Sprite(true, 270); // Right and down
+            default -> throw new IllegalArgumentException("Invalid body connections");
         };
     }
 
@@ -58,8 +54,8 @@ final class SnakeSpriteSelector {
      * @param width the board width in cells
      * @param height the board height in cells
      * @return clockwise rotation in degrees
-     * @throws IllegalArgumentException if the cells are not adjacent or
-     *         either board dimension is smaller than three
+     * @throws IllegalArgumentException if the cells are not adjacent or either board dimension is
+     *     smaller than three
      */
     static int tailRotation(Point tail, Point next, int width, int height) {
         return switch (direction(tail, next, width, height)) {
@@ -72,9 +68,9 @@ final class SnakeSpriteSelector {
     }
 
     /**
-     * Copies body positions for rendering, excluding a duplicate final head
-     * position left by a blocked fatal move. The input list is not modified.
-     * Point objects are shared and must not be modified by the renderer.
+     * Copies body positions for rendering, excluding a duplicate final head position left by a
+     * blocked fatal move. The input list is not modified. Point objects are shared and must not be
+     * modified by the renderer.
      *
      * @param body body positions ordered from tail towards head
      * @param head the current head position
@@ -83,45 +79,37 @@ final class SnakeSpriteSelector {
      */
     static List<Point> drawingBody(List<Point> body, Point head, boolean dead) {
         List<Point> result = new ArrayList<>(body);
-        if (dead && !result.isEmpty()
-                && result.get(result.size() - 1).equals(head)) {
+        if (dead && !result.isEmpty() && result.get(result.size() - 1).equals(head)) {
             result.remove(result.size() - 1);
         }
         return result;
     }
 
-    private static int direction(
-            Point from, Point to, int width, int height) {
+    private static int direction(Point from, Point to, int width, int height) {
 
         if (width < 3 || height < 3) {
-            throw new IllegalArgumentException(
-                    "Board dimensions must be at least three");
+            throw new IllegalArgumentException("Board dimensions must be at least three");
         }
 
         if (from.x == to.x) {
-            if (to.y == from.y - 1
-                    || (from.y == 0 && to.y == height - 1)) {
+            if (to.y == from.y - 1 || (from.y == 0 && to.y == height - 1)) {
                 return 1; // Up
             }
-            if (to.y == from.y + 1
-                    || (from.y == height - 1 && to.y == 0)) {
+            if (to.y == from.y + 1 || (from.y == height - 1 && to.y == 0)) {
                 return 4; // Down
             }
         }
 
         if (from.y == to.y) {
-            if (to.x == from.x + 1
-                    || (from.x == width - 1 && to.x == 0)) {
+            if (to.x == from.x + 1 || (from.x == width - 1 && to.x == 0)) {
                 return 2; // Right
             }
-            if (to.x == from.x - 1
-                    || (from.x == 0 && to.x == width - 1)) {
+            if (to.x == from.x - 1 || (from.x == 0 && to.x == width - 1)) {
                 return 8; // Left
             }
         }
 
-        throw new IllegalArgumentException(
-                "Neighbour must be one cell away");
+        throw new IllegalArgumentException("Neighbour must be one cell away");
     }
 
     /**
@@ -130,6 +118,5 @@ final class SnakeSpriteSelector {
      * @param corner true for a corner image; false for a straight body
      * @param rotation clockwise rotation in degrees
      */
-    record Sprite(boolean corner, int rotation) {
-    }
+    record Sprite(boolean corner, int rotation) {}
 }

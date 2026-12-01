@@ -3,13 +3,10 @@ package com.comp2042;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-/**
- * JavaFX application entry point that creates the single-window view manager.
- */
+/** JavaFX application entry point that creates the single-window view manager. */
 public class Main extends Application {
     /** Creates the JavaFX application instance. */
-    public Main() { }
-
+    public Main() {}
 
     private static ViewManager viewManager;
 

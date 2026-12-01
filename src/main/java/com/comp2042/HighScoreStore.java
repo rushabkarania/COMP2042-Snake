@@ -13,14 +13,17 @@ public final class HighScoreStore {
     private boolean available = true;
 
     /**
-     * Loads a record; malformed or negative content becomes zero and access failures disable availability.
+     * Loads a record; malformed or negative content becomes zero and access failures disable
+     * availability.
      *
      * @param file record file path, resolved to an absolute path
      */
     public HighScoreStore(Path file) {
         this.file = file.toAbsolutePath();
         try {
-            if (Files.exists(this.file)) best = Math.max(0, Integer.parseInt(Files.readString(this.file).trim()));
+            if (Files.exists(this.file)) {
+                best = Math.max(0, Integer.parseInt(Files.readString(this.file).trim()));
+            }
         } catch (NumberFormatException failure) {
             best = 0;
         } catch (IOException | SecurityException failure) {
@@ -31,12 +34,13 @@ public final class HighScoreStore {
     /**
      * Opens best.txt in snake.data.dir, defaulting to .comp2042-snake under the user home.
      *
-     * @param game reserved game context; currently unused because runs share one record
      * @return record store for the configured directory
      */
-    public static HighScoreStore forGame(Game game) {
-        String directory = System.getProperty("snake.data.dir",
-                Path.of(System.getProperty("user.home"), ".comp2042-snake").toString());
+    public static HighScoreStore openDefault() {
+        String directory =
+                System.getProperty(
+                        "snake.data.dir",
+                        Path.of(System.getProperty("user.home"), ".comp2042-snake").toString());
         return new HighScoreStore(Path.of(directory, "best.txt"));
     }
 
@@ -45,21 +49,29 @@ public final class HighScoreStore {
      *
      * @return nonnegative personal best
      */
-    public int best() { return best; }
+    public int best() {
+        return best;
+    }
+
     /**
      * Reports whether loading or the latest attempted write succeeded.
      *
      * @return false after an I/O or security failure
      */
-    public boolean available() { return available; }
+    public boolean available() {
+        return available;
+    }
 
     /**
-     * Retains a higher score and saves it, using atomic replacement where supported; retries unavailable storage.
+     * Retains a higher score and saves it, using atomic replacement where supported; retries
+     * unavailable storage.
      *
      * @param score candidate score; values below the existing best do not reduce it
      */
     public void record(int score) {
-        if (score <= best && available) return;
+        if (score <= best && available) {
+            return;
+        }
         best = Math.max(best, score);
         Path temporary = null;
         try {
@@ -67,7 +79,11 @@ public final class HighScoreStore {
             temporary = Files.createTempFile(file.getParent(), "record-", ".tmp");
             Files.writeString(temporary, Integer.toString(best));
             try {
-                Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                Files.move(
+                        temporary,
+                        file,
+                        StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE);
             } catch (AtomicMoveNotSupportedException unsupported) {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
             }
@@ -76,7 +92,11 @@ public final class HighScoreStore {
             available = false;
         } finally {
             if (temporary != null) {
-                try { Files.deleteIfExists(temporary); } catch (IOException | SecurityException ignored) { /* Best remains in memory. */ }
+                try {
+                    Files.deleteIfExists(temporary);
+                } catch (IOException | SecurityException ignored) {
+                    /* Best remains in memory. */
+                }
             }
         }
     }

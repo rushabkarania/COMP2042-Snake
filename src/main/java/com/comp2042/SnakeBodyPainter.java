@@ -1,13 +1,12 @@
 package com.comp2042;
 
 import javafx.geometry.Point2D;
+
 import java.util.List;
 
 /** Maps the original sprite rows onto the moving tail-to-head path in cell units. */
 final class SnakeBodyPainter {
-    /**
-     * Drawing callbacks expressed in board-cell units.
-     */
+    /** Drawing callbacks expressed in board-cell units. */
     interface Surface {
         /**
          * Draws the filler beneath a connected body bend.
@@ -17,6 +16,7 @@ final class SnakeBodyPainter {
          * @param radius joint radius in cell units
          */
         void joint(double x, double y, double radius);
+
         /**
          * Draws a section of the body or tail sprite along the path.
          *
@@ -29,11 +29,9 @@ final class SnakeBodyPainter {
          */
         void strip(double x, double y, double angle, double length, double offset, boolean tail);
     }
-    /**
-     * Creates a body painter.
-     */
-    SnakeBodyPainter() {
-    }
+
+    /** Creates a body painter. */
+    SnakeBodyPainter() {}
 
     /**
      * Draws joints first and textured strips second, including copies across wrapped edges.
@@ -52,7 +50,9 @@ final class SnakeBodyPainter {
                 double dx = wrappedDelta(to.getX() - from.getX(), width);
                 double dy = wrappedDelta(to.getY() - from.getY(), height);
                 double length = Math.hypot(dx, dy);
-                if (length == 0) continue;
+                if (length == 0) {
+                    continue;
+                }
                 double x = from.getX() + .5, y = from.getY() + .5;
                 x -= width * Math.floor(x / width);
                 y -= height * Math.floor(y / height);
@@ -62,9 +62,12 @@ final class SnakeBodyPainter {
                     for (int row = 0; row <= (oy == 0 ? 0 : 1); row++) {
                         double sx = x + col * ox, sy = y + row * oy;
                         if (pass == 0) {
-                            if (distance > 0) surface.joint(sx, sy, .34 * Math.min(1, distance));
+                            if (distance > 0) {
+                                surface.joint(sx, sy, .34 * Math.min(1, distance));
+                            }
                             if (i == path.size() - 1 || to.equals(path.get(path.size() - 1))) {
-                                surface.joint(sx + dx, sy + dy, .34 * Math.min(1, distance + length));
+                                surface.joint(
+                                        sx + dx, sy + dy, .34 * Math.min(1, distance + length));
                             }
                         } else {
                             double used = 0;
@@ -72,8 +75,13 @@ final class SnakeBodyPainter {
                                 double d = distance + used;
                                 double offset = d - Math.floor(d);
                                 double part = Math.min(length - used, 1 - offset);
-                                surface.strip(sx + dx * used / length, sy + dy * used / length,
-                                        Math.toDegrees(Math.atan2(dy, dx)) + 90, part, offset, d < 1);
+                                surface.strip(
+                                        sx + dx * used / length,
+                                        sy + dy * used / length,
+                                        Math.toDegrees(Math.atan2(dy, dx)) + 90,
+                                        part,
+                                        offset,
+                                        d < 1);
                                 used += part;
                             }
                         }
@@ -85,8 +93,12 @@ final class SnakeBodyPainter {
     }
 
     private static double copyOffset(double a, double b, int size) {
-        if (Math.min(a, b) < .5) return size;
-        if (Math.max(a, b) > size - .5) return -size;
+        if (Math.min(a, b) < .5) {
+            return size;
+        }
+        if (Math.max(a, b) > size - .5) {
+            return -size;
+        }
         return 0;
     }
 

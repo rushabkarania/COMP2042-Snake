@@ -1,12 +1,14 @@
 package com.comp2042;
 
-import java.awt.Point;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import static org.junit.jupiter.api.Assertions.*;
+
+import java.awt.Point;
+import java.util.List;
 
 class SnakeCollisionTest {
     private final Obstacle obstacles = new Obstacle(12, 8);
@@ -28,13 +30,14 @@ class SnakeCollisionTest {
     }
 
     private static void goToEdge(Snake snake, char dir) {
-        int steps = switch (dir) {
-            case 'U' -> 4;
-            case 'R' -> 5;
-            case 'D' -> 3;
-            case 'L' -> 6;
-            default -> throw new IllegalArgumentException();
-        };
+        int steps =
+                switch (dir) {
+                    case 'U' -> 4;
+                    case 'R' -> 5;
+                    case 'D' -> 3;
+                    case 'L' -> 6;
+                    default -> throw new IllegalArgumentException();
+                };
         for (int i = 0; i < steps; i++) {
             assertFalse(snake.move(dir, null));
             assertFalse(snake.getDead());
@@ -53,8 +56,10 @@ class SnakeCollisionTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"U,true", "R,true", "D,true", "L,true",
-                "U,false", "R,false", "D,false", "L,false"})
+    @CsvSource({
+        "U,true", "R,true", "D,true", "L,true",
+        "U,false", "R,false", "D,false", "L,false"
+    })
     void wrapsUsingEitherModeOrPowerUp(char dir, boolean easyMode) {
         Snake snake = snake(easyMode);
         snake.ignoreBorders(!easyMode);
@@ -69,15 +74,17 @@ class SnakeCollisionTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"U,true", "R,true", "D,true", "L,true",
-                "U,false", "R,false", "D,false", "L,false"})
+    @CsvSource({
+        "U,true", "R,true", "D,true", "L,true",
+        "U,false", "R,false", "D,false", "L,false"
+    })
     void obstacleAtWrappedDestinationKillsWithoutChangingPositions(char dir, boolean easyMode) {
         Snake snake = snake(easyMode);
         snake.ignoreBorders(!easyMode);
         goToEdge(snake, dir);
         Point blocked = destination(snake.getHead(), dir);
         blocked.setLocation(Math.floorMod(blocked.x, 12), Math.floorMod(blocked.y, 8));
-        obstacles.getObstacles().add(blocked);
+        obstacles.installLayout(java.util.List.of(blocked));
         assertFatalMovePreservesState(snake, dir, blocked);
     }
 
@@ -94,7 +101,7 @@ class SnakeCollisionTest {
     void ordinaryObstacleDeathPreservesPositions(char dir) {
         Snake snake = snake(false);
         Point blocked = destination(snake.getHead(), dir);
-        obstacles.getObstacles().add(blocked);
+        obstacles.installLayout(java.util.List.of(blocked));
         assertFatalMovePreservesState(snake, dir, null);
     }
 
@@ -112,9 +119,9 @@ class SnakeCollisionTest {
     @Test
     void deadSnakeCannotMoveOrGrow() {
         Snake snake = snake(false);
-        obstacles.getObstacles().add(new Point(5, 4));
+        obstacles.installLayout(java.util.List.of(new Point(5, 4)));
         assertFatalMovePreservesState(snake, 'L', null);
-        for (char dir : new char[]{'U', 'R', 'D', 'L'}) {
+        for (char dir : new char[] {'U', 'R', 'D', 'L'}) {
             assertFatalMovePreservesState(snake, dir, destination(snake.getHead(), dir));
         }
     }

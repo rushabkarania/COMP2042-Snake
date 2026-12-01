@@ -1,15 +1,19 @@
 package com.comp2042;
 
-import java.awt.Point;
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.Test;
+
+import java.awt.Point;
+
 class CoinPlacementTest {
+    @org.junit.jupiter.api.io.TempDir java.nio.file.Path directory;
+
     @Test
     void choosesOnlyRemainingCellBesideSnakeAndObstacle() {
         Obstacle obstacles = new Obstacle(4, 1);
         Snake snake = new Snake(4, 1, false, obstacles);
-        obstacles.getObstacles().add(new Point(0, 0));
+        obstacles.installLayout(java.util.List.of(new Point(0, 0)));
         assertEquals(new Point(1, 0), Coin.choosePosition(4, 1, snake, obstacles).orElseThrow());
     }
 
@@ -18,10 +22,15 @@ class CoinPlacementTest {
         Obstacle obstacles = new Obstacle(4, 1);
         Snake snake = new Snake(4, 1, false, obstacles);
         Game game = new Game(4, 1, true, 'N');
-        obstacles.getObstacles().add(new Point(0, 0));
-        var path = java.nio.file.Files.createTempDirectory("snake-full-board").resolve("best.txt");
-        var session = new GameSession(game, obstacles, new HighScoreStore(path), snake,
-                new Coin(new Point(1, 0), Coin.Sprite.RED));
+        obstacles.installLayout(java.util.List.of(new Point(0, 0)));
+        var path = directory.resolve("best.txt");
+        var session =
+                new GameSession(
+                        game,
+                        obstacles,
+                        new HighScoreStore(path),
+                        snake,
+                        new Coin(new Point(1, 0), Coin.Sprite.RED));
         session.resume();
         assertTrue(session.step('L'));
         assertEquals(GameSession.State.RUNNING, session.state());

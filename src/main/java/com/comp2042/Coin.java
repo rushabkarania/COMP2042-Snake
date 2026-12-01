@@ -8,27 +8,27 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * A collectible with a cached sprite, a free board position and a score value.
- */
+/** A collectible with a cached sprite, a free board position and a score value. */
 public class Coin {
-    private Point pos;
+    private final Point pos;
     private final Sprite sprite;
 
-    /**
-     * Cached images for each collectible type.
-     */
+    /** Cached images for each collectible type. */
     enum Sprite {
-        /** Ordinary five-point coin. */ RED("red"),
-        /** Temporary border-wrap pickup. */ BLUE("blue"),
-        /** Fifteen-point bonus coin. */ GOLD("gold"),
-        /** Temporary hedge-gate pickup. */ SILVER("silver"),
-        /** Temporary rush pickup. */ RAINBOW("rainbow"),
-        /** Tail-shortening pickup. */ SHRINK("shrink");
+        /** Ordinary five-point coin. */
+        RED("red"),
+        /** Temporary border-wrap pickup. */
+        BLUE("blue"),
+        /** Fifteen-point bonus coin. */
+        GOLD("gold"),
+        /** Temporary hedge-gate pickup. */
+        SILVER("silver"),
+        /** Temporary rush pickup. */
+        RAINBOW("rainbow"),
+        /** Tail-shortening pickup. */
+        SHRINK("shrink");
 
-        /**
-         * Decoded image shared by all coins with this sprite.
-         */
+        /** Decoded image shared by all coins with this sprite. */
         final Image image;
 
         /**
@@ -38,7 +38,8 @@ public class Coin {
          */
         Sprite(String name) {
             String path = "/resources/views/res/" + name + "coin.png";
-            try (var stream = java.util.Objects.requireNonNull(Coin.class.getResourceAsStream(path), path)) {
+            try (var stream =
+                    java.util.Objects.requireNonNull(Coin.class.getResourceAsStream(path), path)) {
                 image = new Image(stream);
             } catch (java.io.IOException failure) {
                 throw new IllegalStateException(path, failure);
@@ -71,8 +72,12 @@ public class Coin {
      */
     Coin(int x, int y, Snake snek, Obstacle obstacle, Sprite sprite) {
         this.sprite = sprite;
-        pos = choosePosition(x, y, snek, obstacle)
-                .orElseThrow(() -> new IllegalStateException("Cannot create a coin on a full board"));
+        pos =
+                choosePosition(x, y, snek, obstacle)
+                        .orElseThrow(
+                                () ->
+                                        new IllegalStateException(
+                                                "Cannot create a coin on a full board"));
     }
 
     /**
@@ -97,7 +102,9 @@ public class Coin {
                 }
             }
         }
-        if (free.isEmpty()) return Optional.empty();
+        if (free.isEmpty()) {
+            return Optional.empty();
+        }
         return Optional.of(free.get(ThreadLocalRandom.current().nextInt(free.size())));
     }
 
@@ -117,7 +124,9 @@ public class Coin {
      *
      * @return collectible type
      */
-    CoinSequence.Type type() { return CoinSequence.Type.valueOf(sprite.name()); }
+    CoinSequence.Type type() {
+        return CoinSequence.Type.valueOf(sprite.name());
+    }
 
     /**
      * Returns a defensive copy of the collectible position.
@@ -146,4 +155,3 @@ public class Coin {
         return sprite.image;
     }
 }
-
