@@ -317,9 +317,7 @@ The supplied project provides the snake sprites, collectible artwork and window 
 
 The checkerboard and compact arcade presentation were inspired by the supplied Google Snake reference. No Google code or artwork was copied. The supplied `SnakeLogo.png` remains the window icon, and the menu combines the same head/body/tail sprites used in gameplay. Unused menu buttons/fonts/styles, alternate logo and leaf/rock artwork were removed.
 
-## AI assistance and ownership
 
-Generative AI assistance was used for code review, refactoring, test suggestions and implementation, documentation, diagram preparation and video editing support. This README is not a substitute for the required **COMP2042 AI Use Declaration Form**. The student must complete the official form with an accurate account of assistance and be able to explain the submitted implementation, including assisted changes. The narration uses the student's own recorded voice. Supplied code/artwork attribution is retained; author tags are not added to imply sole authorship of inherited code.
 
 ## Generate and publish Javadoc
 
