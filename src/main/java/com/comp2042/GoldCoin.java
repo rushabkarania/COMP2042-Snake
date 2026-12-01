@@ -1,8 +1,6 @@
 package com.comp2042;
 
-/**
- * A bonus pickup worth fifteen points.
- */
+/** A bonus pickup worth fifteen points. */
 public class GoldCoin extends Coin {
 
     /**
@@ -16,15 +14,5 @@ public class GoldCoin extends Coin {
      */
     public GoldCoin(int x, int y, Snake snek, Obstacle obstacle) {
         super(x, y, snek, obstacle, Sprite.GOLD);
-    }
-
-    /**
-     * Returns the score awarded for this pickup.
-     *
-     * @return 15 points
-     */
-    public int getPoints() {
-        int points = 15;
-        return points;
     }
 }

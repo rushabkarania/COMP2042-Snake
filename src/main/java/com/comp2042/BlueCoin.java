@@ -1,8 +1,6 @@
 package com.comp2042;
 
-/**
- * A five-point pickup that activates temporary border wrapping in GameSession.
- */
+/** A five-point pickup that activates temporary border wrapping in GameSession. */
 public class BlueCoin extends Coin {
 
     /**
@@ -17,15 +15,4 @@ public class BlueCoin extends Coin {
     public BlueCoin(int x, int y, Snake snek, Obstacle obstacle) {
         super(x, y, snek, obstacle, Sprite.BLUE);
     }
-
-    /**
-     * Returns the score awarded for this pickup.
-     *
-     * @return 5 points
-     */
-    public int getPoints() {
-        int points = 5;
-        return points;
-    }
-
 }
