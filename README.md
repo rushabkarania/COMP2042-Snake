@@ -341,28 +341,4 @@ On Linux/macOS, run `./mvnw clean javadoc:javadoc`, then copy the complete gener
 
 Commit the complete published `Javadoc/` folder to GitHub. It must not be excluded by `.gitignore`. `mvn clean` removes `target/`, but does not remove the separate published site.
 
-## GitHub and Moodle files
 
-| Item | GitHub repository | Moodle submission |
-| --- | --- | --- |
-| Source, tests, resources, Maven files and README | Included | Included in the project ZIP; README also at the submission root. |
-| Published `Javadoc/` | Included | A complete copy at the submission root. |
-| `Design.pdf` | Excluded; kept locally. | Required at the submission root. |
-| `Demo.mp4` | Excluded; kept locally. | Required at the submission root; final video is 2 minutes 45.48 seconds. |
-| `Design.vpp` | Excluded; retained locally as editable source. | Optional authoring source; the required diagram is the PDF. |
-| `target/`, `dependency-reduced-pom.xml`, IDE caches and `.git/` | Build/IDE output is ignored; Git history remains in the working repository. | Excluded from the source ZIP. |
-
-The repository ignore rules exclude `/Design.pdf`, `/Design.vpp` and `/Demo.mp4`, but **not `/Javadoc/`**. Previously tracked design/video files must also be removed from the Git index using `git rm --cached`; this keeps the local copies. This changes the latest repository contents without rewriting historical commits.
-
-The Moodle submission is one ZIP containing:
-
-```text
-COMP2042RushabRasikKarania/
-    README.md
-    Design.pdf
-    Javadoc/
-    Demo.mp4
-    RushabRasikKarania_IntelliJ_27.zip
-```
-
-The inner ZIP contains the buildable project. The outer `Javadoc/` must be a complete generated site, rather than a folder containing another `apidocs` folder. Preserve Git history in the working repository used for development and the final push; do not include Git metadata, build output, IDE caches or intermediate archives in the submission source ZIP. The whole Moodle archive must stay within the brief's 250 MB limit.
